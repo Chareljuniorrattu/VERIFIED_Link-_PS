@@ -127,21 +127,74 @@ function returnedToWebsite(){
     openQuestion(activeSocial);
   }
 }
+// Deteksi platform dipisah: alur Windows/desktop lama tetap dipakai,
+ // Android mendapat pencatatan khusus saat browser masuk background.
+const isAndroid = /Android/i.test(navigator.userAgent);
+let androidAwayAt = 0;
+let androidReturnHandled = false;
+
 document.querySelectorAll('[data-social-open]').forEach(link=>link.addEventListener('click',()=>{
   const name=link.dataset.socialOpen;
   activeSocial=name;
   openedAt=Date.now();
   hasBlurred=false;
   guardActive=false;
+  androidAwayAt=0;
+  androidReturnHandled=false;
   if(guardInterval)clearInterval(guardInterval);
-  // Link membuka platform di tab baru; waktu dihitung sejak pemain menekan tombol.
+  // URL dan perilaku link asli tidak diubah. Android akan mencoba membuka
+  // aplikasi jika platform/browser mendukung app-link tersebut.
 }));
-window.addEventListener('blur',()=>{if(activeSocial&&!guardActive)hasBlurred=true;});
-window.addEventListener('focus',returnedToWebsite);
-document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){if(activeSocial&&!guardActive)hasBlurred=true;}
-  else{returnedToWebsite();}
-});
+
+if(isAndroid){
+  // Android: ukur waktu sejak halaman benar-benar masuk background,
+  // bukan hanya sejak tombol ditekan. Ini membantu menangani perpindahan
+  // cepat ke aplikasi lalu kembali ke browser.
+  function markAndroidBackground(){
+    if(!activeSocial || guardActive) return;
+    if(!androidAwayAt){
+      androidAwayAt=Date.now();
+      androidReturnHandled=false;
+    }
+  }
+
+  function handleAndroidReturn(){
+    if(!activeSocial || !androidAwayAt || androidReturnHandled || guardActive || !modal.hidden) return;
+
+    androidReturnHandled=true;
+    const awayDuration=Date.now()-androidAwayAt;
+    androidAwayAt=0;
+
+    if(awayDuration<5000){
+      showEarlyReturnGuard();
+    }else{
+      openQuestion(activeSocial);
+    }
+  }
+
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden) markAndroidBackground();
+    else handleAndroidReturn();
+  });
+
+  // Fallback untuk browser Android yang melaporkan perpindahan melalui
+  // pagehide/pageshow, termasuk saat halaman dipulihkan dari BFCache.
+  window.addEventListener('pagehide',markAndroidBackground);
+  window.addEventListener('pageshow',()=>{
+    if(!document.hidden) handleAndroidReturn();
+  });
+  window.addEventListener('focus',()=>{
+    if(!document.hidden) handleAndroidReturn();
+  });
+}else{
+  // WINDOWS / DESKTOP: pertahankan mekanisme lama tanpa perubahan logika.
+  window.addEventListener('blur',()=>{if(activeSocial&&!guardActive)hasBlurred=true;});
+  window.addEventListener('focus',returnedToWebsite);
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){if(activeSocial&&!guardActive)hasBlurred=true;}
+    else{returnedToWebsite();}
+  });
+}
 document.getElementById('retry-social').addEventListener('click',()=>{
   if(!activeSocial)return;
   const name=activeSocial;
