@@ -21,7 +21,7 @@ a{color:inherit}.wrap{width:min(1100px,92%);margin:auto;position:relative}.top{d
 .lock.completed #discord-icon,.lock.completed #discord-message,.lock.completed #discord-locked{display:none}
 .lock.completed{border-color:#65f0a3;background:linear-gradient(130deg,#103a35,#091b20)}
 .lock.completed #discord-title{margin:0 0 14px}
-.lock.completed .rules-note{margin-top:14px}.social-open[hidden],.btn[hidden],[hidden]{display:none!important}.confirm-modal[hidden]{display:none}.confirm-modal{position:fixed;z-index:1000;inset:0;background:#020914df;display:grid;place-items:center;padding:20px;backdrop-filter:blur(8px)}.return-guard{position:fixed;z-index:2000;inset:0;display:grid;place-items:center;padding:22px;background:#020914c9;backdrop-filter:blur(16px);text-align:center}.return-guard[hidden]{display:none}.guard-box{width:min(480px,100%);padding:30px 22px;border:1px solid #54e5ff;border-radius:22px;background:#071827;box-shadow:0 0 55px #18baff66}.guard-count{font-size:clamp(3rem,12vw,5rem);font-weight:950;color:var(--cyan);line-height:1.1;margin:12px 0}.confirm-box{width:min(440px,100%);padding:28px 22px;text-align:center;border:1px solid #42c9ec;border-radius:22px;background:linear-gradient(145deg,#123b58,#071522);box-shadow:0 0 55px #18baff55}.confirm-box h2{margin:10px 0}.confirm-box p{color:var(--muted)}body.modal-open{overflow:hidden}.lock #discord-link[hidden]{display:none}
+.lock.completed .rules-note{margin-top:14px}.social-open[hidden],.btn[hidden],[hidden]{display:none!important}.confirm-modal[hidden]{display:none}.confirm-modal{position:fixed;z-index:1000;inset:0;background:#020914df;display:grid;place-items:center;padding:20px;backdrop-filter:blur(8px)}.confirm-box{width:min(440px,100%);padding:28px 22px;text-align:center;border:1px solid #42c9ec;border-radius:22px;background:linear-gradient(145deg,#123b58,#071522);box-shadow:0 0 55px #18baff55}.confirm-box h2{margin:10px 0}.confirm-box p{color:var(--muted)}body.modal-open{overflow:hidden}.lock #discord-link[hidden]{display:none}
 .lock{margin:22px 0 36px;text-align:center;padding:26px;border:1px solid #34536b;border-radius:20px;background:linear-gradient(130deg,#10263b,#091522);box-shadow:0 15px 45px #0004}.lock-icon{font-size:2rem}.lock h2{margin:4px 0}.lock p{color:var(--muted);max-width:630px;margin:7px auto 14px}.locked{display:inline-block;border:1px solid #52677d;color:#b8c8d8;padding:9px 17px;border-radius:12px;font-weight:850;background:#101d2b}
 .extras{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:35px}.panel{border:1px solid var(--line);border-radius:18px;padding:20px;background:#0c1d2ddd}.panel p{color:var(--muted);margin:3px 0 8px}
 footer{border-top:1px solid #1b354a;padding:22px 0 35px;color:#7890a7;text-align:center;font-size:.85rem}
@@ -40,7 +40,6 @@ footer{border-top:1px solid #1b354a;padding:22px 0 35px;color:#7890a7;text-align
 <article class="social-card"><span class="num">02 / INSTAGRAM</span><h3>Follow Instagram</h3><p>Follow akun Instagram resmi Charel Junior.</p><a class="btn social-open" data-social-open="instagram" href="https://www.instagram.com/charel_junior/" target="_blank" rel="noopener">BUKA INSTAGRAM ↗</a><span class="status card-status" id="status-instagram" aria-live="polite">BELUM DIKONFIRMASI</span></article>
 <article class="social-card"><span class="num">03 / TIKTOK</span><h3>Follow TikTok</h3><p>Follow akun TikTok resmi Charel Junior.</p><a class="btn social-open" data-social-open="tiktok" href="https://www.tiktok.com/@charel_junior" target="_blank" rel="noopener">BUKA TIKTOK ↗</a><span class="status card-status" id="status-tiktok" aria-live="polite">BELUM DIKONFIRMASI</span></article>
 </div></section>
-<div class="return-guard" id="return-guard" hidden role="alertdialog" aria-modal="true"><div class="guard-box"><div class="eyebrow2">WAKTU BELUM CUKUP</div><h2>Kamu kembali terlalu cepat</h2><p>Tunggu sampai hitungan 5 detik selesai.</p><div class="guard-count" id="guard-count">5</div><p id="guard-timer-label">Detik sebelum kamu bisa mencoba lagi</p><button type="button" class="btn" id="retry-social" hidden>KLIK BUKA KEMBALI</button></div></div>
 <div class="confirm-modal" id="confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-title"><div class="confirm-box"><span class="eyebrow2">KONFIRMASI AKUN</span><h2 id="confirm-title">Apakah kamu sudah Subscribe?</h2><p id="confirm-description">Pilih jawaban untuk melanjutkan.</p><div class="choices"><button type="button" class="choice" id="confirm-yes">SUDAH</button><button type="button" class="choice no" id="confirm-no">BELUM</button></div></div></div>
 <section class="lock" id="discord-gate" aria-live="polite"><div class="lock-icon" id="discord-icon">🔒</div><h2 id="discord-title">Discord Private Server terkunci</h2><p id="discord-message">Konfirmasi SUDAH untuk ketiga akun sosial agar tombol Discord muncul di sini.</p><span class="locked" id="discord-locked">🔒 DISCORD TERKUNCI</span><a class="btn" id="discord-link" href="https://discord.gg/xgwJuZNmPP" target="_blank" rel="noopener" hidden>JOIN DISCORD ↗</a><p class="rules-note">Catatan: pilihan SUDAH berdasarkan pengakuan pemain dan belum membuktikan Follow/Subscribe secara teknis.</p></section>
 <section class="extras"><article class="panel"><h3>Dukung Charel Junior</h3><p>Dukung kreator melalui Saweria.</p><a class="btn" href="https://saweria.co/CharelJunior" target="_blank" rel="noopener">BUKA SAWERIA ↗</a></article><article class="panel"><h3>Store & Paket</h3><p>Lihat paket yang tersedia.</p><a class="btn secondary" href="https://saweria.co/CharelJunior/toko" target="_blank" rel="noopener">BUKA STORE ↗</a></article></section>
@@ -49,20 +48,11 @@ footer{border-top:1px solid #1b354a;padding:22px 0 35px;color:#7890a7;text-align
 document.getElementById('year').textContent=new Date().getFullYear();
 const socials=['youtube','instagram','tiktok'];
 const labels={youtube:'Subscribe YouTube',instagram:'Follow Instagram',tiktok:'Follow TikTok'};
-const urls={
- youtube:'https://www.youtube.com/@chareljuniorrattu?sub_confirmation=1',
- instagram:'https://www.instagram.com/charel_junior/',
- tiktok:'https://www.tiktok.com/@charel_junior'
-};
-// Status sengaja hanya disimpan di memori halaman. Refresh akan mengulang dari awal.
 const confirmations={};
 let activeSocial=null;
-let openedAt=0;
 let hasBlurred=false;
-let guardActive=false;
-let guardInterval=null;
 const modal=document.getElementById('confirm-modal');
-const guard=document.getElementById('return-guard');
+
 function renderConfirmations(){
   let allDone=true;
   socials.forEach(name=>{
@@ -82,149 +72,62 @@ function renderConfirmations(){
   document.getElementById('discord-title').textContent=allDone?'Discord Private Server':'Discord Private Server terkunci';
   document.getElementById('discord-message').textContent='Konfirmasi satu per satu setelah membuka setiap akun sosial.';
 }
+
 function openQuestion(name){
   activeSocial=name;
   document.getElementById('confirm-title').textContent='Apakah kamu sudah '+labels[name]+'?';
-  document.getElementById('confirm-description').textContent='Waktu 5 detik sudah terpenuhi. Pilih jawaban untuk akun yang baru saja kamu buka.';
+  document.getElementById('confirm-description').textContent='Pilih jawaban untuk akun sosial yang baru saja kamu buka.';
   modal.hidden=false;
   document.body.classList.add('modal-open');
   document.getElementById('confirm-yes').focus();
 }
+
 function closeModal(){
   modal.hidden=true;
   document.body.classList.remove('modal-open');
   activeSocial=null;
 }
-function showEarlyReturnGuard(){
-  if(guardActive||!activeSocial)return;
-  guardActive=true;
-  guard.hidden=false;
-  document.body.classList.add('modal-open');
-  let remaining=5;
-  const retry=document.getElementById('retry-social');
-  retry.hidden=true;
-  document.getElementById('guard-count').textContent=remaining;
-  guardInterval=setInterval(()=>{
-    remaining--;
-    document.getElementById('guard-count').textContent=remaining;
-    if(remaining<=0){
-      clearInterval(guardInterval);
-      document.getElementById('guard-count').hidden=true;
-      document.getElementById('guard-timer-label').hidden=true;
-      // Jangan paksa popup dari timer karena browser biasanya memblokirnya.
-      // Tampilkan tombol agar viewer membuka tab baru lewat klik langsung.
-      retry.hidden=false;
-      retry.textContent='KLIK BUKA KEMBALI';
-    }
-  },1000);
-}
+
 function returnedToWebsite(){
-  if(!activeSocial||!hasBlurred||guardActive||!modal.hidden)return;
-  const elapsed=Date.now()-openedAt;
-  if(elapsed<5000){
-    showEarlyReturnGuard();
-  }else{
-    openQuestion(activeSocial);
-  }
+  if(!activeSocial||!hasBlurred||!modal.hidden)return;
+  openQuestion(activeSocial);
 }
-// Deteksi platform dipisah: alur Windows/desktop lama tetap dipakai,
- // Android mendapat pencatatan khusus saat browser masuk background.
-const isAndroid = /Android/i.test(navigator.userAgent);
-let androidAwayAt = 0;
-let androidReturnHandled = false;
 
 document.querySelectorAll('[data-social-open]').forEach(link=>link.addEventListener('click',()=>{
-  const name=link.dataset.socialOpen;
-  activeSocial=name;
-  openedAt=Date.now();
+  activeSocial=link.dataset.socialOpen;
   hasBlurred=false;
-  guardActive=false;
-  androidAwayAt=0;
-  androidReturnHandled=false;
-  if(guardInterval)clearInterval(guardInterval);
-  // URL dan perilaku link asli tidak diubah. Android akan mencoba membuka
-  // aplikasi jika platform/browser mendukung app-link tersebut.
+  // Pertanyaan akan langsung muncul saat pemain kembali dari aplikasi/tab sosial.
 }));
 
-if(isAndroid){
-  // Android: ukur waktu sejak halaman benar-benar masuk background,
-  // bukan hanya sejak tombol ditekan. Ini membantu menangani perpindahan
-  // cepat ke aplikasi lalu kembali ke browser.
-  function markAndroidBackground(){
-    if(!activeSocial || guardActive) return;
-    if(!androidAwayAt){
-      androidAwayAt=Date.now();
-      androidReturnHandled=false;
-    }
-  }
-
-  function handleAndroidReturn(){
-    if(!activeSocial || !androidAwayAt || androidReturnHandled || guardActive || !modal.hidden) return;
-
-    androidReturnHandled=true;
-    const awayDuration=Date.now()-androidAwayAt;
-    androidAwayAt=0;
-
-    if(awayDuration<5000){
-      showEarlyReturnGuard();
-    }else{
-      openQuestion(activeSocial);
-    }
-  }
-
-  document.addEventListener('visibilitychange',()=>{
-    if(document.hidden) markAndroidBackground();
-    else handleAndroidReturn();
-  });
-
-  // Fallback untuk browser Android yang melaporkan perpindahan melalui
-  // pagehide/pageshow, termasuk saat halaman dipulihkan dari BFCache.
-  window.addEventListener('pagehide',markAndroidBackground);
-  window.addEventListener('pageshow',()=>{
-    if(!document.hidden) handleAndroidReturn();
-  });
-  window.addEventListener('focus',()=>{
-    if(!document.hidden) handleAndroidReturn();
-  });
-}else{
-  // WINDOWS / DESKTOP: pertahankan mekanisme lama tanpa perubahan logika.
-  window.addEventListener('blur',()=>{if(activeSocial&&!guardActive)hasBlurred=true;});
-  window.addEventListener('focus',returnedToWebsite);
-  document.addEventListener('visibilitychange',()=>{
-    if(document.hidden){if(activeSocial&&!guardActive)hasBlurred=true;}
-    else{returnedToWebsite();}
-  });
-}
-document.getElementById('retry-social').addEventListener('click',()=>{
-  if(!activeSocial)return;
-  const name=activeSocial;
-  // Klik langsung viewer membuka akun yang sama di tab baru.
-  const newTab=window.open(urls[name],'_blank');
-  if(!newTab){
-    // Tetap di halaman verifikasi jika browser masih memblokir popup.
-    document.getElementById('retry-social').textContent='IZINKAN POPUP, LALU KLIK LAGI';
-    return;
-  }
-  openedAt=Date.now();
-  hasBlurred=false;
-  guardActive=false;
-  guard.hidden=true;
-  document.body.classList.remove('modal-open');
-  document.getElementById('retry-social').textContent='KLIK BUKA KEMBALI';
+window.addEventListener('blur',()=>{
+  if(activeSocial)hasBlurred=true;
 });
+window.addEventListener('focus',returnedToWebsite);
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){
+    if(activeSocial)hasBlurred=true;
+  }else{
+    returnedToWebsite();
+  }
+});
+
 document.getElementById('confirm-yes').addEventListener('click',()=>{
   if(!activeSocial)return;
   confirmations[activeSocial]='yes';
   closeModal();
   renderConfirmations();
 });
+
 document.getElementById('confirm-no').addEventListener('click',()=>{
   if(!activeSocial)return;
   confirmations[activeSocial]='no';
   closeModal();
   renderConfirmations();
 });
-modal.addEventListener('click',event=>{if(event.target===modal)event.preventDefault();});
+
+modal.addEventListener('click',event=>{
+  if(event.target===modal)event.preventDefault();
+});
 renderConfirmations();
 </script>
 </body></html>
