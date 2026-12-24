@@ -40,7 +40,7 @@ footer{border-top:1px solid #1b354a;padding:22px 0 35px;color:#7890a7;text-align
 <article class="social-card"><span class="num">02 / INSTAGRAM</span><h3>Follow Instagram</h3><p>Follow akun Instagram resmi Charel Junior.</p><a class="btn social-open" data-social-open="instagram" href="https://www.instagram.com/charel_junior/" target="_blank" rel="noopener">BUKA INSTAGRAM ↗</a><span class="status card-status" id="status-instagram" aria-live="polite">BELUM DIKONFIRMASI</span></article>
 <article class="social-card"><span class="num">03 / TIKTOK</span><h3>Follow TikTok</h3><p>Follow akun TikTok resmi Charel Junior.</p><a class="btn social-open" data-social-open="tiktok" href="https://www.tiktok.com/@charel_junior" target="_blank" rel="noopener">BUKA TIKTOK ↗</a><span class="status card-status" id="status-tiktok" aria-live="polite">BELUM DIKONFIRMASI</span></article>
 </div></section>
-<div class="return-guard" id="return-guard" hidden role="alertdialog" aria-modal="true"><div class="guard-box"><div class="eyebrow2">WAKTU BELUM CUKUP</div><h2>Kamu kembali terlalu cepat</h2><p>Tunggu sampai hitungan 5 detik selesai. Tombol untuk membuka kembali akun yang sama akan muncul setelah angka mencapai 0.</p><div class="guard-count" id="guard-count">5</div><p>Detik sebelum kamu bisa mencoba lagi</p><button type="button" class="btn" id="retry-social" hidden>BUKA KEMBALI AKUN ↗</button></div></div>
+<div class="return-guard" id="return-guard" hidden role="alertdialog" aria-modal="true"><div class="guard-box"><div class="eyebrow2">WAKTU BELUM CUKUP</div><h2>Kamu kembali terlalu cepat</h2><p>Tunggu sampai hitungan 5 detik selesai. Setelah angka mencapai 0, tombol akan muncul.</p><div class="guard-count" id="guard-count">5</div><p>Detik sebelum kamu bisa mencoba lagi</p><button type="button" class="btn" id="retry-social" hidden>KLIK BUKA KEMBALI</button></div></div>
 <div class="confirm-modal" id="confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-title"><div class="confirm-box"><span class="eyebrow2">KONFIRMASI AKUN</span><h2 id="confirm-title">Apakah kamu sudah Subscribe?</h2><p id="confirm-description">Pilih jawaban untuk melanjutkan.</p><div class="choices"><button type="button" class="choice" id="confirm-yes">SUDAH</button><button type="button" class="choice no" id="confirm-no">BELUM</button></div></div></div>
 <section class="lock" id="discord-gate" aria-live="polite"><div class="lock-icon" id="discord-icon">🔒</div><h2 id="discord-title">Discord Private Server terkunci</h2><p id="discord-message">Konfirmasi SUDAH untuk ketiga akun sosial agar tombol Discord muncul di sini.</p><span class="locked" id="discord-locked">🔒 DISCORD TERKUNCI</span><a class="btn" id="discord-link" href="https://discord.gg/xgwJuZNmPP" target="_blank" rel="noopener" hidden>JOIN DISCORD ↗</a><p class="rules-note">Catatan: pilihan SUDAH berdasarkan pengakuan pemain dan belum membuktikan Follow/Subscribe secara teknis.</p></section>
 <section class="extras"><article class="panel"><h3>Dukung Charel Junior</h3><p>Dukung kreator melalui Saweria.</p><a class="btn" href="https://saweria.co/CharelJunior" target="_blank" rel="noopener">BUKA SAWERIA ↗</a></article><article class="panel"><h3>Store & Paket</h3><p>Lihat paket yang tersedia.</p><a class="btn secondary" href="https://saweria.co/CharelJunior/toko" target="_blank" rel="noopener">BUKA STORE ↗</a></article></section>
@@ -113,7 +113,7 @@ function showEarlyReturnGuard(){
       // Jangan paksa popup dari timer karena browser biasanya memblokirnya.
       // Tampilkan tombol agar viewer membuka tab baru lewat klik langsung.
       retry.hidden=false;
-      retry.textContent='KLIK UNTUK BUKA KEMBALI AKUN ↗';
+      retry.textContent='KLIK BUKA KEMBALI';
     }
   },1000);
 }
@@ -156,7 +156,7 @@ document.getElementById('retry-social').addEventListener('click',()=>{
   guardActive=false;
   guard.hidden=true;
   document.body.classList.remove('modal-open');
-  document.getElementById('retry-social').textContent='BUKA KEMBALI AKUN ↗';
+  document.getElementById('retry-social').textContent='KLIK BUKA KEMBALI';
 });
 document.getElementById('confirm-yes').addEventListener('click',()=>{
   if(!activeSocial)return;
