@@ -143,10 +143,8 @@ document.addEventListener('visibilitychange',()=>{
 document.getElementById('retry-social').addEventListener('click',()=>{
   if(!activeSocial)return;
   const name=activeSocial;
-  // Coba buka akun di tab baru. Jika browser memblokir popup otomatis,
-  // lanjutkan dengan membuka akun di tab yang sama.
-  const opened=window.open(urls[name],'_blank');
-  if(!opened) window.location.href=urls[name];
+  // Buka akun yang sama hanya di tab baru; halaman verifikasi tetap terbuka.
+  window.open(urls[name],'_blank');
   openedAt=Date.now();
   hasBlurred=false;
   guardActive=false;
