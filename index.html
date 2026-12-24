@@ -111,8 +111,9 @@ function showEarlyReturnGuard(){
       clearInterval(guardInterval);
       document.getElementById('guard-count').textContent='0';
       retry.hidden=false;
-      // Otomatis jalankan tombol saat hitung mundur selesai.
-      retry.click();
+      // Coba buka akun yang sama otomatis di tab baru.
+      // Jika diblokir browser, tombol tetap tersedia untuk diklik viewer.
+      openSocialAgain(false);
     }
   },1000);
 }
@@ -140,16 +141,25 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden){if(activeSocial&&!guardActive)hasBlurred=true;}
   else{returnedToWebsite();}
 });
-document.getElementById('retry-social').addEventListener('click',()=>{
+function openSocialAgain(manual){
   if(!activeSocial)return;
   const name=activeSocial;
-  // Buka akun yang sama hanya di tab baru; halaman verifikasi tetap terbuka.
-  window.open(urls[name],'_blank');
+  // Selalu buka akun yang sama di tab baru; jangan pindahkan halaman verifikasi.
+  const newTab=window.open(urls[name],'_blank');
+  if(!newTab){
+    // Popup diblokir: pertahankan layar 0 dan tombol agar viewer bisa klik sendiri.
+    document.getElementById('retry-social').hidden=false;
+    return false;
+  }
   openedAt=Date.now();
   hasBlurred=false;
   guardActive=false;
   guard.hidden=true;
   document.body.classList.remove('modal-open');
+  return true;
+}
+document.getElementById('retry-social').addEventListener('click',()=>{
+  openSocialAgain(true);
 });
 document.getElementById('confirm-yes').addEventListener('click',()=>{
   if(!activeSocial)return;
