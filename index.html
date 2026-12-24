@@ -53,15 +53,38 @@ const urls={
  instagram:'https://www.instagram.com/charel_junior/',
  tiktok:'https://www.tiktok.com/@charel_junior'
 };
-// Status sengaja hanya disimpan di memori halaman. Refresh akan mengulang dari awal.
+// Status konfirmasi hanya di memori halaman; refresh mengulang status dari awal.
 const confirmations={};
+const SESSION_KEY='cj_social_timer_v2';
+const MIN_WAIT=10000;
 let activeSocial=null;
 let openedAt=0;
-let hasBlurred=false;
+let hasLeftPage=false;
 let guardActive=false;
 let guardInterval=null;
+let returnCheckTimer=null;
 const modal=document.getElementById('confirm-modal');
 const guard=document.getElementById('return-guard');
+
+function saveSession(){
+  try{
+    if(activeSocial){
+      sessionStorage.setItem(SESSION_KEY,JSON.stringify({social:activeSocial,openedAt,hasLeftPage}));
+    }else{
+      sessionStorage.removeItem(SESSION_KEY);
+    }
+  }catch(e){}
+}
+function restoreSession(){
+  try{
+    const saved=JSON.parse(sessionStorage.getItem(SESSION_KEY)||'null');
+    if(saved&&socials.includes(saved.social)&&Number.isFinite(saved.openedAt)){
+      activeSocial=saved.social;
+      openedAt=saved.openedAt;
+      hasLeftPage=!!saved.hasLeftPage;
+    }
+  }catch(e){}
+}
 function renderConfirmations(){
   let allDone=true;
   socials.forEach(name=>{
@@ -86,73 +109,112 @@ function openQuestion(name){
   document.getElementById('confirm-title').textContent='Apakah kamu sudah '+labels[name]+'?';
   document.getElementById('confirm-description').textContent='Waktu 10 detik sudah terpenuhi. Pilih jawaban untuk akun yang baru saja kamu buka.';
   modal.hidden=false;
+  guard.hidden=true;
+  guardActive=false;
+  if(guardInterval){clearInterval(guardInterval);guardInterval=null;}
   document.body.classList.add('modal-open');
-  document.getElementById('confirm-yes').focus();
 }
 function closeModal(){
   modal.hidden=true;
   document.body.classList.remove('modal-open');
   activeSocial=null;
+  openedAt=0;
+  hasLeftPage=false;
+  saveSession();
+}
+function updateGuardCountdown(){
+  const remaining=Math.max(0,Math.ceil((openedAt+MIN_WAIT-Date.now())/1000));
+  document.getElementById('guard-count').textContent=remaining;
+  document.getElementById('retry-social').hidden=remaining>0;
+  if(remaining===0&&guardInterval){
+    clearInterval(guardInterval);
+    guardInterval=null;
+  }
 }
 function showEarlyReturnGuard(){
   if(guardActive||!activeSocial)return;
   guardActive=true;
   guard.hidden=false;
+  modal.hidden=true;
   document.body.classList.add('modal-open');
-  let remaining=10;
-  const retry=document.getElementById('retry-social');
-  retry.hidden=true;
-  document.getElementById('guard-count').textContent=remaining;
-  guardInterval=setInterval(()=>{
-    remaining--;
-    document.getElementById('guard-count').textContent=remaining;
-    if(remaining<=0){
-      clearInterval(guardInterval);
-      document.getElementById('guard-count').textContent='0';
-      retry.hidden=false;
-    }
-  },1000);
+  updateGuardCountdown();
+  if(guardInterval)clearInterval(guardInterval);
+  guardInterval=setInterval(updateGuardCountdown,250);
 }
 function returnedToWebsite(){
-  if(!activeSocial||!hasBlurred||guardActive||!modal.hidden)return;
-  const elapsed=Date.now()-openedAt;
-  if(elapsed<10000){
-    showEarlyReturnGuard();
-  }else{
-    openQuestion(activeSocial);
-  }
+  if(!activeSocial||!hasLeftPage||document.visibilityState==='hidden'||!modal.hidden)return;
+  if(returnCheckTimer)clearTimeout(returnCheckTimer);
+  // Tunggu sebentar agar event focus/visibility dari browser HP selesai lebih dulu.
+  returnCheckTimer=setTimeout(()=>{
+    if(!activeSocial||!hasLeftPage||document.visibilityState==='hidden'||!modal.hidden)return;
+    const elapsed=Date.now()-openedAt;
+    if(elapsed>=MIN_WAIT){
+      openQuestion(activeSocial);
+    }else{
+      showEarlyReturnGuard();
+    }
+  },200);
 }
 document.querySelectorAll('[data-social-open]').forEach(link=>link.addEventListener('click',()=>{
   const name=link.dataset.socialOpen;
   activeSocial=name;
   openedAt=Date.now();
-  hasBlurred=false;
+  hasLeftPage=false;
   guardActive=false;
-  if(guardInterval)clearInterval(guardInterval);
-  // Link membuka platform di tab baru; waktu dihitung sejak pemain menekan tombol.
+  if(guardInterval){clearInterval(guardInterval);guardInterval=null;}
+  guard.hidden=true;
+  modal.hidden=true;
+  saveSession();
 }));
-window.addEventListener('blur',()=>{if(activeSocial&&!guardActive)hasBlurred=true;});
-window.addEventListener('focus',returnedToWebsite);
+function markPageLeft(){
+  if(activeSocial&&!guardActive){
+    hasLeftPage=true;
+    saveSession();
+  }
+}
+window.addEventListener('blur',markPageLeft);
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){if(activeSocial&&!guardActive)hasBlurred=true;}
-  else{returnedToWebsite();}
+  if(document.visibilityState==='hidden'){
+    markPageLeft();
+  }else{
+    returnedToWebsite();
+  }
+});
+window.addEventListener('focus',returnedToWebsite);
+window.addEventListener('pageshow',()=>{
+  restoreSession();
+  returnedToWebsite();
 });
 document.getElementById('retry-social').addEventListener('click',()=>{
   if(!activeSocial)return;
   const name=activeSocial;
-  // Membuka tab hanya dari klik langsung agar tidak diblokir browser.
-  window.open(urls[name],'_blank','noopener');
+  const opened=window.open(urls[name],'_blank');
+  if(!opened){
+    document.getElementById('guard-count').textContent='Popup diblokir';
+    return;
+  }
   openedAt=Date.now();
-  hasBlurred=false;
+  hasLeftPage=false;
   guardActive=false;
   guard.hidden=true;
   document.body.classList.remove('modal-open');
+  saveSession();
 });
 document.getElementById('confirm-yes').addEventListener('click',()=>{
   if(!activeSocial)return;
   confirmations[activeSocial]='yes';
   closeModal();
   renderConfirmations();
+});
+document.getElementById('confirm-no').addEventListener('click',()=>{
+  if(!activeSocial)return;
+  confirmations[activeSocial]='no';
+  closeModal();
+  renderConfirmations();
+});
+modal.addEventListener('click',event=>{if(event.target===modal)event.preventDefault();});
+restoreSession();
+renderConfirmations();
 });
 document.getElementById('confirm-no').addEventListener('click',()=>{
   if(!activeSocial)return;
