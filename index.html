@@ -111,6 +111,8 @@ function showEarlyReturnGuard(){
       clearInterval(guardInterval);
       document.getElementById('guard-count').textContent='0';
       retry.hidden=false;
+      // Otomatis jalankan tombol saat hitung mundur selesai.
+      retry.click();
     }
   },1000);
 }
@@ -141,8 +143,10 @@ document.addEventListener('visibilitychange',()=>{
 document.getElementById('retry-social').addEventListener('click',()=>{
   if(!activeSocial)return;
   const name=activeSocial;
-  // Membuka tab hanya dari klik langsung agar tidak diblokir browser.
-  window.open(urls[name],'_blank','noopener');
+  // Coba buka akun di tab baru. Jika browser memblokir popup otomatis,
+  // lanjutkan dengan membuka akun di tab yang sama.
+  const opened=window.open(urls[name],'_blank');
+  if(!opened) window.location.href=urls[name];
   openedAt=Date.now();
   hasBlurred=false;
   guardActive=false;
