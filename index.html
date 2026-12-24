@@ -85,7 +85,7 @@ function renderConfirmations(){
 function openQuestion(name){
   activeSocial=name;
   document.getElementById('confirm-title').textContent='Apakah kamu sudah '+labels[name]+'?';
-  document.getElementById('confirm-description').textContent='Waktu 10 detik sudah terpenuhi. Pilih jawaban untuk akun yang baru saja kamu buka.';
+  document.getElementById('confirm-description').textContent='Waktu 5 detik sudah terpenuhi. Pilih jawaban untuk akun yang baru saja kamu buka.';
   modal.hidden=false;
   document.body.classList.add('modal-open');
   document.getElementById('confirm-yes').focus();
@@ -100,7 +100,7 @@ function showEarlyReturnGuard(){
   guardActive=true;
   guard.hidden=false;
   document.body.classList.add('modal-open');
-  let remaining=10;
+  let remaining=5;
   const retry=document.getElementById('retry-social');
   retry.hidden=true;
   document.getElementById('guard-count').textContent=remaining;
@@ -119,7 +119,7 @@ function showEarlyReturnGuard(){
 function returnedToWebsite(){
   if(!activeSocial||!hasBlurred||guardActive||!modal.hidden)return;
   const elapsed=Date.now()-openedAt;
-  if(elapsed<10000){
+  if(elapsed<5000){
     showEarlyReturnGuard();
   }else{
     openQuestion(activeSocial);
