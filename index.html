@@ -142,18 +142,18 @@ function showEarlyReturnGuard(){
   guardInterval=setInterval(updateGuardCountdown,250);
 }
 function returnedToWebsite(){
-  if(!activeSocial||!hasLeftPage||document.visibilityState==='hidden'||!modal.hidden)return;
+  if(!activeSocial||document.visibilityState==='hidden'||!modal.hidden)return;
   if(returnCheckTimer)clearTimeout(returnCheckTimer);
-  // Tunggu sebentar agar event focus/visibility dari browser HP selesai lebih dulu.
+  // Saat halaman aktif kembali, selalu cek durasi. Tidak bergantung pada blur/visibilitychange.
   returnCheckTimer=setTimeout(()=>{
-    if(!activeSocial||!hasLeftPage||document.visibilityState==='hidden'||!modal.hidden)return;
+    if(!activeSocial||document.visibilityState==='hidden'||!modal.hidden)return;
     const elapsed=Date.now()-openedAt;
     if(elapsed>=MIN_WAIT){
       openQuestion(activeSocial);
     }else{
       showEarlyReturnGuard();
     }
-  },200);
+  },250);
 }
 document.querySelectorAll('[data-social-open]').forEach(link=>link.addEventListener('click',()=>{
   const name=link.dataset.socialOpen;
