@@ -121,8 +121,10 @@ document.querySelectorAll('[data-social-open]').forEach(link=>link.addEventListe
 }));
 window.addEventListener('blur',()=>{if(activeSocial&&!guardActive)hasBlurred=true;});
 window.addEventListener('focus',returnedToWebsite);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)return; if(activeSocial&&!guardActive)hasBlurred=true;});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)return; returnedToWebsite();});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){if(activeSocial&&!guardActive)hasBlurred=true;}
+  else{returnedToWebsite();}
+});
 document.getElementById('confirm-yes').addEventListener('click',()=>{
   if(!activeSocial)return;
   confirmations[activeSocial]='yes';
