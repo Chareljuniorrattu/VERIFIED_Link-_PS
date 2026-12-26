@@ -66,7 +66,45 @@ document.querySelectorAll('[data-model]').forEach(button=>button.addEventListene
 }));
 let activeSocial=null;
 let hasBlurred=false;
+let countdownTimer=null;
+let countdownDeadline=0;
+let countdownFinished=false;
 const modal=document.getElementById('confirm-modal');
+
+function clearReturnCountdown(resetStatus=true){
+  if(countdownTimer){clearInterval(countdownTimer);countdownTimer=null;}
+  if(resetStatus&&activeSocial){
+    const status=document.getElementById('status-'+activeSocial);
+    if(status&&confirmations[activeSocial]!=='yes')status.textContent='BELUM DIKONFIRMASI';
+  }
+  countdownDeadline=0;
+  countdownFinished=false;
+}
+
+function startReturnCountdown(name){
+  if(countdownTimer||countdownFinished)return;
+  activeSocial=name;
+  countdownDeadline=Date.now()+10000;
+  const status=document.getElementById('status-'+name);
+  const tick=()=>{
+    const remaining=Math.ceil((countdownDeadline-Date.now())/1000);
+    if(remaining>0){
+      status.textContent='KONFIRMASI DALAM '+remaining+'...';
+      return;
+    }
+    clearInterval(countdownTimer);
+    countdownTimer=null;
+    countdownDeadline=0;
+    countdownFinished=true;
+    status.textContent='BELUM DIKONFIRMASI';
+    if(!document.hidden){
+      countdownFinished=false;
+      openQuestion(name);
+    }
+  };
+  tick();
+  countdownTimer=setInterval(tick,200);
+}
 
 function renderConfirmations(){
   let allDone=true;
@@ -105,13 +143,19 @@ function closeModal(){
 
 function returnedToWebsite(){
   if(!activeSocial||!hasBlurred||!modal.hidden)return;
-  openQuestion(activeSocial);
+  if(countdownFinished){
+    countdownFinished=false;
+    openQuestion(activeSocial);
+    return;
+  }
+  startReturnCountdown(activeSocial);
 }
 
 document.querySelectorAll('[data-social-open]').forEach(link=>link.addEventListener('click',()=>{
+  clearReturnCountdown(true);
   activeSocial=link.dataset.socialOpen;
   hasBlurred=false;
-  // Pertanyaan akan langsung muncul saat pemain kembali dari aplikasi/tab sosial.
+  // Hitung mundur 10 detik dimulai saat pemain kembali ke halaman ini.
 }));
 
 window.addEventListener('blur',()=>{
