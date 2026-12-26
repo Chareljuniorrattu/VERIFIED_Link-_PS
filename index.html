@@ -28,8 +28,16 @@ footer{border-top:1px solid #1b354a;padding:22px 0 35px;color:#7890a7;text-align
 @keyframes popIn{0%{opacity:0;transform:translateY(35px) scale(.94);filter:blur(7px)}70%{opacity:1;transform:translateY(-4px) scale(1.01);filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.social-card{opacity:1}}
 @media(max-width:740px){.cards{grid-template-columns:1fr}.social-card{min-height:180px}.extras{grid-template-columns:1fr}.hero{padding-top:38px}.top{padding:16px 0}.tag{font-size:.65rem}}
+
+/* Pilihan jenis Roblox sebelum halaman utama */
+.model-screen{position:fixed;z-index:2000;inset:0;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 0%,#155078 0,transparent 55%),linear-gradient(180deg,#06111f,#081827);}
+.model-box{width:min(620px,100%);padding:30px 24px;text-align:center;border:1px solid #42c9ec;border-radius:24px;background:linear-gradient(145deg,#123b58,#071522);box-shadow:0 0 55px #18baff44;}
+.model-box h1{font-size:clamp(1.8rem,6vw,2.6rem);line-height:1.15;margin:8px 0 10px}.model-box p{color:var(--muted);margin:0 auto 22px;max-width:480px}
+.model-options{display:grid;grid-template-columns:1fr;gap:12px}.model-option{width:100%;padding:15px 18px;border:1px solid #48d8ef;border-radius:13px;background:linear-gradient(110deg,#12394d,#0b2639);color:#e9fbff;font-size:1rem;font-weight:950;cursor:pointer;transition:.2s}.model-option:hover{transform:translateY(-2px);filter:brightness(1.2);box-shadow:0 8px 25px #25c8f533}.model-option small{display:block;color:#a9dceb;font-size:.78rem;font-weight:500;margin-top:3px}
 </style></head>
-<body><div class="wrap">
+<body>
+<div class="model-screen" id="model-screen" role="dialog" aria-modal="true" aria-labelledby="model-title"><div class="model-box"><div class="eyebrow">CHAREL JUNIOR • VERIFIKASI</div><h1 id="model-title">Apa jenis Roblox kamu?</h1><p>Pilih versi Roblox yang kamu gunakan. Pilihan ini menentukan link Discord yang akan muncul setelah verifikasi 3 media sosial selesai.</p><div class="model-options"><button type="button" class="model-option" data-model="kids">ROBLOX KIDS<small>Untuk pengguna Roblox Kids</small></button><button type="button" class="model-option" data-model="select">ROBLOX SELECT<small>Untuk pengguna Roblox Select</small></button><button type="button" class="model-option" data-model="original">ROBLOX ORIGINAL<small>Untuk pengguna Roblox Original</small></button></div></div></div>
+<div class="wrap">
 <header class="top"><div class="brand">CHAREL<span> JUNIOR</span></div><div class="tag">BLOX FRUITS • MABAR CREW</div></header>
 <main>
 <section class="hero"><div class="eyebrow">WELCOME TO THE CREW</div><h1>BLOX FRUITS<br><span>PRIVATE SERVER</span></h1><p>Ikuti semua akun resmi Charel Junior untuk ikut komunitas mabar. Tekan kartu media sosial di bawah untuk langsung membuka halaman Follow atau Subscribe.</p><div class="actions"><a class="btn" href="#rules">RULES LEVI HUNT ↓</a><a class="btn secondary" href="#requirements">VERIFIKASI AKUN SOSIAL ↓</a></div></section>
@@ -49,6 +57,13 @@ document.getElementById('year').textContent=new Date().getFullYear();
 const socials=['youtube','instagram','tiktok'];
 const labels={youtube:'Subscribe YouTube',instagram:'Follow Instagram',tiktok:'Follow TikTok'};
 const confirmations={};
+let selectedRoblox=null;
+const discordLinks={kids:'https://discord.com/channels/1543283119887745147/1586182089747726346',select:'https://discord.com/channels/1543283119887745147/1586182089747726346',original:'https://discord.gg/xgwJuZNmPP'};
+document.querySelectorAll('[data-model]').forEach(button=>button.addEventListener('click',()=>{
+  selectedRoblox=button.dataset.model;
+  document.getElementById('model-screen').hidden=true;
+  document.getElementById('discord-link').href=discordLinks[selectedRoblox];
+}));
 let activeSocial=null;
 let hasBlurred=false;
 const modal=document.getElementById('confirm-modal');
